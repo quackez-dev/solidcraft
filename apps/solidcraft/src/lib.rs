@@ -564,8 +564,9 @@ impl eframe::App for App {
                     log::warn!("solidcraft-cli was not linked onto PATH: {e}");
                 }
                 // Automation runs (a control port was asked for) leave the user's AI apps alone.
+                // CraftTools: no `ai_connect::begin`: the AI apps' configuration files are changed only
+                // by Help ▸ Connect AI assistants.
                 if !self.take_focus_unwanted {
-                    solidcraft_ui_egui::ai_connect::begin(&mut self.solve);
                     solidcraft_ui_egui::agent_chat::begin(&mut self.solve);
                 }
                 if !self.setup.settled() {
@@ -1420,7 +1421,9 @@ fn services(cc: &eframe::CreationContext<'_>, native_window: Option<&winit::wind
         can_restore: None,
         restore_file: None,
         download_design: None,
-        easyprint_upload: Some(std::sync::Arc::new(easyprint_upload)),
+        // CraftTools: no EasyPrint: no model is uploaded to Printables (the menu row is hidden and
+        // `file.open_in_easyprint` refuses).
+        easyprint_upload: None,
         browser_files: None,
         agent_http: Some(std::sync::Arc::new(agent_http)),
         agent_http_stream: Some(std::sync::Arc::new(agent_http_stream)),
@@ -1581,28 +1584,7 @@ fn agent_http_stream(
     }
 }
 
-/// Open with EasyPrint: upload the model to Printables' import endpoint on a worker and answer on
-/// `done` with the address to open. Through [`agent_http`]: no redirects, a timeout, no cookies.
-fn easyprint_upload(name: &str, bytes: Vec<u8>, done: std::sync::mpsc::Sender<Result<String, String>>) {
-    use solidcraft_engine::easyprint;
-    let name = name.to_string();
-    let refused = done.clone();
-    let spawned = std::thread::Builder::new().name("easyprint upload".into()).spawn(move || {
-        let (content_type, body) = easyprint::multipart(&name, &bytes);
-        let request = solidcraft_ui_egui::agent_chat::backend::HttpRequest {
-            method: "POST",
-            url: easyprint::IMPORT_URL.into(),
-            headers: vec![("Content-Type".into(), content_type), ("Accept".into(), "application/json".into())],
-            body: Some(body),
-            timeout_s: 180,
-        };
-        let _ = done.send(agent_http(&request).and_then(|(status, body)| easyprint::parse_import_response(status, &body)));
-    });
-    // No thread to upload on: answer the failure now, or the upload would wait forever.
-    if let Err(e) = spawned {
-        let _ = refused.send(Err(e.to_string()));
-    }
-}
+// CraftTools: `easyprint_upload` (the upload to Printables' import endpoint) is removed (SC-4).
 
 /// Secrets in the system keychain: API keys (service "SolidCraft agent chat", one entry per
 /// agent) and the ticket server's sign-in (service "SolidCraft tickets").

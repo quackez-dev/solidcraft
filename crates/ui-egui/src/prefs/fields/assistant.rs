@@ -64,7 +64,9 @@ macro_rules! assistant_preferences {
             ai_toolbar_button: bool = true, PAGE_ASSISTANT;
             /// Add SolidCraft's MCP server to the AI apps installed on this computer at start-up
             /// ([`crate::ai_connect`]); off takes the entries out again.
-            connect_ai_apps: bool = true, PAGE_ASSISTANT;
+            /// CraftTools: off, and the start-up step is not armed (apps/solidcraft/src/lib.rs);
+            /// Help ▸ Connect AI assistants still does it when asked.
+            connect_ai_apps: bool = false, PAGE_ASSISTANT;
             /// Compact output for agents connected through the MCP server (`solidcraft-cli mcp`, docs/mcp.md):
             /// `inspect_design` summarises sketches and tool JSON is not pretty-printed. Off: as always.
             /// The server asks once per agent session (`mcp.options`), so a change applies to the next one.
