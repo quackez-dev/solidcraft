@@ -1428,10 +1428,13 @@ fn services(cc: &eframe::CreationContext<'_>, native_window: Option<&winit::wind
         agent_http: Some(std::sync::Arc::new(agent_http)),
         agent_http_stream: Some(std::sync::Arc::new(agent_http_stream)),
         secrets: Some(std::sync::Arc::new(Keychain("SolidCraft agent chat"))),
-        tickets_http: Some(std::sync::Arc::new(tickets_http)),
+        // CraftTools: no ticket server: nothing goes to tickets.solidcraft.io (report, log, capture,
+        // computer name). Report a bug opens a GitHub draft in the browser, and an agent's
+        // `diagnostics.report_issue` refuses.
+        tickets_http: None,
         #[cfg(feature = "usage-stats")]
         usage_http: Some(std::sync::Arc::new(usage_http)),
-        ticket_secrets: Some(std::sync::Arc::new(Keychain("SolidCraft tickets"))),
+        ticket_secrets: None,
         show_in_folder: Some(Box::new(|path| {
             let folder = std::path::Path::new(path).parent().unwrap_or_else(|| std::path::Path::new("."));
             let mut command = std::process::Command::new(if cfg!(target_os = "windows") {
@@ -1636,19 +1639,7 @@ fn unavailable_linux_keyring_names_the_recovery_step() {
     }
 }
 
-/// HTTP to the ticket server for problem reports (docs/problem-reports.md): on a worker thread, HTTPS
-/// only (a local test server aside), no redirects (the token must not follow one), at most 16 MB
-/// back. The answer comes on `done`.
-fn tickets_http(r: solidcraft_ui_egui::agent_chat::backend::HttpRequest, done: std::sync::mpsc::Sender<solidcraft_ui_egui::tickets::Reply>) {
-    let spawned = std::thread::Builder::new().name("tickets-http".into()).spawn(move || {
-        // HTTPS, or plain HTTP to this computer (a test server): the host compared exactly.
-        let reply = if solidcraft_ui_egui::tickets::api::allowed_url(&r.url) { tickets_call(&r) } else { Err("only HTTPS is allowed".into()) };
-        let _ = done.send(reply);
-    });
-    // Without a worker the sender is dropped with the closure: the report sees no answer and
-    // waits in the queue.
-    drop(spawned);
-}
+// CraftTools: `tickets_http` (HTTP to the ticket server) is removed (SC-7).
 
 /// Sends a usage statistics request on a worker thread, to its endpoints only
 /// (`usage_stats::allowed_url`); anything else is refused. The answer comes on `done`.
@@ -1662,6 +1653,8 @@ fn usage_http(r: solidcraft_ui_egui::agent_chat::backend::HttpRequest, done: std
     drop(spawned);
 }
 
+// CraftTools: with `tickets_http` gone (SC-7), only the usage statistics and the tests below use it.
+#[cfg(any(test, feature = "usage-stats"))]
 fn tickets_call(r: &solidcraft_ui_egui::agent_chat::backend::HttpRequest) -> Result<(u16, Vec<u8>), String> {
     use std::time::Duration;
     let tls = ureq::tls::TlsConfig::builder()
