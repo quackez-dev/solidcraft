@@ -234,6 +234,8 @@ fn say_own_tab_gone(result: &mut Value, own_args: Option<&Value>) {
 /// version-neutral (no workaround for a quirk of the current kernel or solver: those belong in
 /// `skills/solidcraft-modeling/reference.md`, which `skill_reference` serves per release), and
 /// `tests::instructions_name_only_real_tools` checks every tool and command id it names.
+// CraftTools: no "Python" paragraph here or in CORE_INSTRUCTIONS (SC-12): it sent agents to
+// `pip install solidcraft` from PyPI, which downloads an unaudited CLI when none is installed.
 const INSTRUCTIONS: &str = "SolidCraft is an independent parametric 3D CAD app, and these tools drive it: when its window is \
 open the user watches the model appear, otherwise a headless session builds it. When asked to design or build a part, do it \
 with these tools straight away. Units are millimetres and degrees in expressions, Z is up.\n\n\
@@ -282,9 +284,6 @@ others against each other, so it does not replace the full check. A result with 
 another way or say which were not checked.\n\n\
 Fix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input \
 (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\n\
-Python: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) \
-drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than \
-separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\n\
 The user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\n\
 A call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.";
 
@@ -337,9 +336,6 @@ others against each other, so it does not replace the full check. A result with 
 another way or say which were not checked.\n\n\
 Fix, don't rebuild: a wrong number in a feature is changed with `timeline.edit` or `parameters.change` on its input \
 (`parameters.list {\"filter\":\"feature\"}` names them); `edit.checkpoint` and `edit.restore_checkpoint` go back exactly.\n\n\
-Python: where you can run Python, the solidcraft package from PyPI (`pip install solidcraft`, then `import solidcraft as sc`) \
-drives these same commands and tools as typed methods; a script with loops or computed positions costs fewer tokens than \
-separate calls. It needs an installed SolidCraft or downloads its CLI once.\n\n\
 The user's current selection comes with every reply; when they say 'this', 'these' or 'the selected', use it.\n\n\
 A call whose error starts `still running:` was not cancelled: don't send it again; `pending` waits for its result.\n\n\
 These are the core tools: every other SolidCraft action is a command, found with `find_commands` and run with `call_command` or \
