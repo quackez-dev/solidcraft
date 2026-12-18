@@ -8,7 +8,9 @@ publish = false
 default-run = "solidcraft"
 
 [features]
-default = ["raytrace-cpu", "bundled-render-library", "profile", "usage-stats", "mesh-convert", "cadir", "solidcore"]
+# CraftTools: no `usage-stats` (SC-8): no usage statistics counting, notice, network code or
+# endpoint (metrics.solidcraft.io) in this build.
+default = ["raytrace-cpu", "bundled-render-library", "profile", "mesh-convert", "cadir", "solidcore"]
 # solidcore, the kernel we ship (crates/kernel's `solidcore`); off in the kernel stub build
 # (`cargo xtask kernel-stub`, docs/design/kernel-layer.md §3).
 solidcore = ["solidcraft-cli/solidcore", "solidcraft-engine/solidcore", "solidcraft-engine-app/solidcore"]
