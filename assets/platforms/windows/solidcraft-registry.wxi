@@ -18,13 +18,8 @@
   <RegistryValue Root="HKMU" Key="Software\Classes\.3mf\OpenWithProgids" Name="Solidcraft.Model" Value="" Type="string" />
   <RegistryValue Root="HKMU" Key="Software\Classes\.stl\OpenWithProgids" Name="Solidcraft.Model" Value="" Type="string" />
 
-  <!-- solidcraft:// links (a Workshop page's Open in SolidCraft button, docs/workshop-links.md):
-       the browser starts the app with the link as its open-url argument. The app looks the item up
-       in the signed Workshop index and asks before it opens or installs anything. -->
-  <RegistryValue Root="HKMU" Key="Software\Classes\solidcraft" Value="URL:SolidCraft" Type="string" />
-  <RegistryValue Root="HKMU" Key="Software\Classes\solidcraft" Name="URL Protocol" Value="" Type="string" />
-  <RegistryValue Root="HKMU" Key="Software\Classes\solidcraft\DefaultIcon" Value="&quot;[#SolidcraftExe]&quot;,0" Type="string" />
-  <RegistryValue Root="HKMU" Key="Software\Classes\solidcraft\shell\open\command" Value="&quot;[#SolidcraftExe]&quot; --open-url &quot;%1&quot;" Type="string" />
+  <!-- CraftTools: no solidcraft:// links (SC-11). This audited build does not open Workshop
+       links, so it does not register the scheme: a browser cannot start it with one. -->
 
   <!-- "Open with" app list and the Run dialog (Win+R "solidcraft"). -->
   <RegistryValue Root="HKMU" Key="Software\Classes\Applications\solidcraft.exe" Name="FriendlyAppName" Value="SolidCraft" Type="string" />

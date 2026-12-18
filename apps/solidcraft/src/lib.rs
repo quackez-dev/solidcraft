@@ -1459,7 +1459,9 @@ fn services(cc: &eframe::CreationContext<'_>, native_window: Option<&winit::wind
         })),
         open_path: Some(Box::new(open_with::open_with_default_app)),
         open_bytes: None,
-        workshop_get: Some(std::sync::Arc::new(workshop_get)),
+        // CraftTools: no Workshop (SC-11): solidcraft:// links are not looked up on
+        // workshop.solidcraft.io, and this build does not register the scheme.
+        workshop_get: None,
     }
 }
 
@@ -1473,39 +1475,7 @@ fn http_download(url: &str, to: &std::path::Path, progress: &dyn Fn(u64, Option<
     solidcraft_engine::plugin::github_http::download(url, to, progress)
 }
 
-/// HTTPS GET for Workshop links (docs/workshop-links.md): workshop.solidcraft.io only, no
-/// redirects, certificates from the operating system, a 30 s limit, at most 32 MB, and the
-/// response's signature headers, which the index is checked against.
-fn workshop_get(url: &str) -> Result<solidcraft_ui_egui::workshop::Signed, String> {
-    use std::time::Duration;
-    let host = solidcraft_ui_egui::workshop::index::HOST;
-    if !url.strip_prefix("https://").and_then(|rest| rest.strip_prefix(host)).is_some_and(|path| path.starts_with('/')) {
-        return Err(format!("only {host} is asked"));
-    }
-    let tls = ureq::tls::TlsConfig::builder()
-        .root_certs(ureq::tls::RootCerts::PlatformVerifier)
-        .unversioned_rustls_crypto_provider(std::sync::Arc::new(rustls::crypto::ring::default_provider()))
-        .build();
-    let agent: ureq::Agent = ureq::Agent::config_builder()
-        .tls_config(tls)
-        .https_only(true)
-        .http_status_as_error(false)
-        .timeout_global(Some(Duration::from_secs(30)))
-        .timeout_connect(Some(Duration::from_secs(10)))
-        .user_agent("SolidCraft")
-        .max_redirects(0)
-        .build()
-        .into();
-    let mut response = agent.get(url).header("Accept", "application/json").call().map_err(|e| e.to_string())?;
-    let status = response.status().as_u16();
-    if status != 200 {
-        return Err(format!("the Workshop answered HTTP {status}"));
-    }
-    let header = |name: &str| response.headers().get(name).and_then(|v| v.to_str().ok()).map(str::to_string);
-    let (signature, key_id) = (header("x-workshop-signature"), header("x-workshop-key-id"));
-    let body = response.body_mut().with_config().limit(32 << 20).read_to_vec().map_err(|e| e.to_string())?;
-    Ok(solidcraft_ui_egui::workshop::Signed { body, signature, key_id })
-}
+// CraftTools: `workshop_get` (HTTPS GET to workshop.solidcraft.io) is removed (SC-11).
 
 /// Shared `ureq` transport for the agent chat's API agents (OpenAI-compatible and
 /// Anthropic-compatible endpoints): plain HTTP allowed for localhost, no redirects (a key must

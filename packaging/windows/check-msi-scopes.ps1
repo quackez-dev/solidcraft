@@ -178,7 +178,8 @@ function Assert-Machine([string] $Version) {
   Check (Test-Path "$MachineDir\solidcraft.exe") "all users: $MachineDir\solidcraft.exe"
   Check (Test-Path "$MachineDir\solidcraft-cli.exe") 'all users: solidcraft-cli.exe'
   Check (Test-Path $MachineMenu) 'all users: Start menu shortcut in ProgramData'
-  Check ((Get-Command-Value 'HKLM:\Software\Classes\solidcraft\shell\open\command') -like '*--open-url*') 'all users: solidcraft:// under HKLM\Software\Classes'
+  # CraftTools: this build registers no solidcraft:// links (SC-11).
+  Check (-not (Test-Path 'HKLM:\Software\Classes\solidcraft')) 'all users: no solidcraft:// (CraftTools)'
   Check ((Get-Command-Value 'HKLM:\Software\Classes\.sc') -eq 'Solidcraft.Design') 'all users: .sc under HKLM\Software\Classes'
   foreach ($type in @(@('.scprt', 'Solidcraft.Part', 'part'), @('.scasm', 'Solidcraft.Assembly', 'assembly'), @('.scdwg', 'Solidcraft.Drawing', 'drawing'), @('.scdwgt', 'Solidcraft.DrawingTemplate', 'drawing-template'))) {
     Check ((Get-Command-Value "HKLM:\Software\Classes\$($type[0])") -eq $type[1]) "all users: $($type[0]) under HKLM\Software\Classes"
@@ -200,7 +201,8 @@ function Assert-User([string] $Version) {
   Check (Test-Path "$UserDir\solidcraft.exe") "just for me: $UserDir\solidcraft.exe"
   Check (Test-Path "$UserDir\solidcraft-cli.exe") 'just for me: solidcraft-cli.exe'
   Check (Test-Path $UserMenu) "just for me: Start menu shortcut in the user's profile"
-  Check ((Get-Command-Value 'HKCU:\Software\Classes\solidcraft\shell\open\command') -like '*--open-url*') 'just for me: solidcraft:// under HKCU\Software\Classes'
+  # CraftTools: this build registers no solidcraft:// links (SC-11).
+  Check (-not (Test-Path 'HKCU:\Software\Classes\solidcraft')) 'just for me: no solidcraft:// (CraftTools)'
   Check ((Get-Command-Value 'HKCU:\Software\Classes\.sc') -eq 'Solidcraft.Design') 'just for me: .sc under HKCU\Software\Classes'
   foreach ($type in @(@('.scprt', 'Solidcraft.Part', 'part'), @('.scasm', 'Solidcraft.Assembly', 'assembly'), @('.scdwg', 'Solidcraft.Drawing', 'drawing'), @('.scdwgt', 'Solidcraft.DrawingTemplate', 'drawing-template'))) {
     Check ((Get-Command-Value "HKCU:\Software\Classes\$($type[0])") -eq $type[1]) "just for me: $($type[0]) under HKCU\Software\Classes"
@@ -316,7 +318,8 @@ if (Test-Path $resultFile) {
   Get-Content $resultFile | Write-Output
   Check (-not $r.admin) "standard user $($r.user) is not an administrator"
   Check ($r.perUserExit -eq 0) "standard user: just-for-me install succeeds without an administrator (exit $($r.perUserExit))"
-  Check ($r.perUserExe -and $r.perUserHandler -and -not $r.machineHandler) 'standard user: files and solidcraft:// in the profile and HKCU only'
+  # CraftTools: no solidcraft:// links in this build (SC-11), in either scope.
+  Check ($r.perUserExe -and -not $r.perUserHandler -and -not $r.machineHandler) 'standard user: files in the profile, no solidcraft:// (CraftTools)'
   Check ($r.perUserUninstallExit -eq 0) 'standard user: uninstall'
   Check ($r.perMachineExit -ne 0) "standard user: the default all-users install still needs an administrator (exit $($r.perMachineExit))"
 } else {

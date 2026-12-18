@@ -93,8 +93,8 @@ strip_binaries() {
 strip_binaries "$STAGE/usr/bin/solidcraft" "$STAGE/usr/bin/solidcraft-cli"
 install -Dm644 "$WORK/index/SolidCraft.sym.gz" "$STAGE/usr/lib/solidcraft/SolidCraft.sym.gz"
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.desktop"
-# solidcraft:// links: a hidden entry of their own, so the visible one opens files as it always has.
-install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.workshop-links.desktop" "$STAGE/usr/share/applications/$APP_ID.workshop-links.desktop"
+# CraftTools: no solidcraft:// links (SC-11): the hidden workshop-links entry is not installed, so
+# the .deb, .rpm and .tar register no handler, and the AppImage's AppRun finds none to write.
 install -Dm644 "$ROOT/assets/platforms/linux/$APP_ID.mime.xml" "$STAGE/usr/share/mime/packages/$APP_ID.xml"
 mkdir -p "$STAGE/usr/share/metainfo"
 sed -e "s/@VERSION@/$VERSION/g" -e "s/@DATE@/$SOLIDCRAFT_BUILD_DATE/g" \
@@ -116,7 +116,7 @@ tar -C "$WORK/cli" -czf "$DIST/solidcraft-cli-$VERSION-linux-$ARCH.tar.gz" "soli
 echo "wrote $DIST/solidcraft-cli-$VERSION-linux-$ARCH.tar.gz"
 
 if command -v desktop-file-validate >/dev/null; then
-  desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop" "$STAGE/usr/share/applications/$APP_ID.workshop-links.desktop"
+  desktop-file-validate "$STAGE/usr/share/applications/$APP_ID.desktop"
 fi
 if command -v appstreamcli >/dev/null; then
   appstreamcli validate --no-net --explain "$STAGE/usr/share/metainfo/$APP_ID.metainfo.xml"

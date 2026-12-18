@@ -13,6 +13,7 @@
   <String Id="SolidcraftScopeDlgPerMachine" Value="{\WixUI_Font_Emphasized}Install for &amp;all users (needs admin)" />
   <String Id="SolidcraftScopeDlgPerMachineDescription" Value="Installs in Program Files for everyone who uses this computer. Windows asks for an administrator's permission." />
   <String Id="SolidcraftScopeDlgPerUser" Value="{\WixUI_Font_Emphasized}Install &amp;just for me" />
-  <String Id="SolidcraftScopeDlgPerUserDescription" Value="Installs in your own folder (AppData\Local\Programs\SolidCraft), with no administrator needed. The Start menu entry, .sc files and solidcraft:// links are set up for your account only." />
+  <!-- CraftTools: no solidcraft:// links in this build (SC-11). -->
+  <String Id="SolidcraftScopeDlgPerUserDescription" Value="Installs in your own folder (AppData\Local\Programs\SolidCraft), with no administrator needed. The Start menu entry and .sc files are set up for your account only." />
   <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Completed the [ProductName] [SolidcraftVersion] Setup Wizard" />
 </WixLocalization>
