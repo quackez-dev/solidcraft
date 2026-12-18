@@ -43,7 +43,10 @@ pub fn oversized(path: &str, len: u64) -> String {
 /// Whether this build installs plugins from an address (`plugin.install` with `url`): false in the
 /// Mac App Store build (the `mas` feature, issue #26091), where App Review guideline 2.5.2 bars
 /// downloading code that adds features. A `.zip` the user picks installs in every build.
-pub const NETWORK_INSTALLS: bool = !cfg!(feature = "mas");
+///
+/// CraftTools: false in this audited build too (SC-10): no plugin is downloaded, from a URL, a
+/// Workshop link or a plugin's GitHub update; plugins install from a `.zip` the user picks only.
+pub const NETWORK_INSTALLS: bool = false;
 
 /// The typed refusal of an install from an address in a build without them ([`NETWORK_INSTALLS`]).
 pub fn network_install_refused() -> HostError {

@@ -2058,7 +2058,7 @@ mod tests {
 
     /// Every build but the Mac App Store one offers Install from URL… beside Install plugin…, and
     /// no file-only note.
-    #[cfg(not(feature = "mas"))]
+    #[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
     #[test]
     fn install_from_url_sits_beside_install_plugin() {
         assert!(crate::plugin_install::from_addresses());
@@ -2079,7 +2079,7 @@ mod tests {
     /// The Mac App Store build (`mas`, issue #26091) installs plugins from a file only: Install
     /// plugin… stays, Install from URL… is left out for a short note, and a URL form opened any
     /// other way closes without fetching anything (App Review guideline 2.5.2).
-    #[cfg(feature = "mas")]
+    // CraftTools: in every build: this one installs plugins from a file only too (SC-10).
     #[test]
     fn the_store_build_installs_plugins_from_a_file_only() {
         crate::i18n::install();

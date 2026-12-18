@@ -174,7 +174,7 @@ fn a_rate_limit_ends_the_round_and_a_failure_skips_one_plugin() {
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn a_url_package_uses_the_existing_review_before_installing_with_approved_folders() {
     crate::i18n::install();
@@ -263,7 +263,7 @@ fn a_url_package_uses_the_existing_review_before_installing_with_approved_folder
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn a_newer_release_puts_update_beside_the_toggle_and_updates_keeping_the_folders() {
     crate::i18n::install();
@@ -307,7 +307,7 @@ fn a_newer_release_puts_update_beside_the_toggle_and_updates_keeping_the_folders
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn a_release_from_another_repository_is_not_offered() {
     crate::i18n::install();
@@ -323,7 +323,7 @@ fn a_release_from_another_repository_is_not_offered() {
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn a_download_that_is_not_the_offered_package_is_refused() {
     crate::i18n::install();
@@ -355,7 +355,7 @@ fn a_download_that_is_not_the_offered_package_is_refused() {
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn an_update_cannot_change_the_recorded_repository() {
     crate::i18n::install();
@@ -376,7 +376,7 @@ fn an_update_cannot_change_the_recorded_repository() {
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn offline_or_with_automatic_checks_off_nothing_shows() {
     crate::i18n::install();
@@ -406,7 +406,7 @@ fn a_release_without_a_digest_is_not_offered() {
 }
 
 // Checks and installs from GitHub: every build but the Mac App Store one (`mas`).
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn a_rate_limit_holds_the_app_check_too() {
     crate::i18n::install();
@@ -419,7 +419,7 @@ fn a_rate_limit_holds_the_app_check_too() {
 /// The Mac App Store build (`mas`, issue #26091) installs plugins from a file only: it never asks
 /// GitHub about a plugin's updates, offers one or downloads one, even for a plugin that names its
 /// repository and has a newer release that every other build would offer.
-#[cfg(feature = "mas")]
+// CraftTools: in every build: this one installs plugins from a file only too (SC-10).
 #[test]
 fn the_store_build_never_checks_offers_or_downloads_plugin_updates() {
     crate::i18n::install();

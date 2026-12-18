@@ -491,7 +491,7 @@ fn counted_services() -> (crate::scenario::Harness, Arc<std::sync::atomic::Atomi
 }
 
 /// Every build but the Mac App Store one looks a plugin link up, as any other link.
-#[cfg(not(feature = "mas"))]
+#[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
 #[test]
 fn a_plugin_link_is_looked_up_in_every_other_build() {
     let (mut h, _) = counted_services();
@@ -503,7 +503,7 @@ fn a_plugin_link_is_looked_up_in_every_other_build() {
 /// The Mac App Store build (`mas`, issue #26091) installs plugins from a file only: a plugin link
 /// is refused with a short note before anything is looked up, and a plugin download that got
 /// there anyway never reaches the install review. Model and parts library links still open.
-#[cfg(feature = "mas")]
+// CraftTools: in every build: this one installs plugins from a file only too (SC-10).
 #[test]
 fn the_store_build_refuses_workshop_plugin_installs() {
     crate::i18n::install();

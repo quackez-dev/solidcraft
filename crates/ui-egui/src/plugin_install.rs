@@ -41,6 +41,7 @@ pub fn available() -> bool {
 /// GitHub update. Not in the Mac App Store build (the `mas` feature, issue #26091), where App
 /// Review guideline 2.5.2 bars downloading code that adds features; there plugins install from a
 /// `.zip` the user picks only. `plugin.install` refuses a `url` there too.
+/// CraftTools: false in this audited build too (SC-10, `NETWORK_INSTALLS`).
 pub fn from_addresses() -> bool {
     solidcraft_engine::plugin::install::NETWORK_INSTALLS
 }
@@ -591,7 +592,7 @@ mod tests {
     }
 
     // Install from URL…: every build but the Mac App Store one (`mas`).
-    #[cfg(not(feature = "mas"))]
+    #[ignore = "CraftTools: this build installs no plugin from an address (SC-10)"]
     #[test]
     fn plugin_install_url_form_shows_repository_field_without_installing() {
         crate::i18n::install();
